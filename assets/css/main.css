@@ -396,6 +396,47 @@ h2 {
 	line-height: 1.45;
 }
 
+.experience-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(2rem, 6vw, 5rem);
+	width: 100%;
+	text-align: left;
+}
+
+.experience-column {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	align-items: center;
+	padding-top: 1.5rem;
+	border-top: 1px solid rgba(200, 162, 101, 0.32);
+	text-align: center;
+}
+
+.experience-column .eyebrow {
+	margin: 0 0 1rem;
+}
+
+.experience-column h3 {
+	margin: 0 0 1rem;
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 4vw, 3.25rem);
+	line-height: 1;
+}
+
+.experience-column > p:not(.eyebrow) {
+	max-width: 34rem;
+	margin: 0 0 1.75rem;
+	color: var(--muted);
+	font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+	line-height: 1.55;
+}
+
+.experience-column .button {
+	margin-top: auto;
+}
+
 .soundcloud-player {
 	margin-bottom: 1.8rem;
 	overflow: hidden;
@@ -534,6 +575,11 @@ h2 {
 	text-align: center;
 }
 
+.release-header .release-video-title em {
+	color: var(--accent);
+	font-style: normal;
+}
+
 .release-video-subtitle {
 	margin: 0;
 	font-family: var(--font-body);
@@ -627,6 +673,7 @@ h2 {
 	justify-items: center;
 	height: auto;
 	min-height: clamp(480px, 70svh, 780px);
+	padding-top: clamp(0.75rem, 2vw, 1.5rem);
 	padding-inline: max(1.5rem, calc((100% - var(--content-width)) / 2));
 }
 
@@ -727,6 +774,36 @@ h2 {
 .section-vision .vision-content-column {
 	border-top: 1px solid rgba(200, 162, 101, 0.32);
 	padding-top: 1.25rem;
+}
+
+.section-vision .vision-content-image {
+	width: 100%;
+	height: clamp(220px, 26vw, 360px);
+	margin: 0 0 1.25rem;
+	overflow: hidden;
+}
+
+.section-vision .vision-content-image--sun {
+	position: relative;
+}
+
+.section-vision .vision-content-image--sun::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(112, 73, 150, 0.14);
+	mix-blend-mode: color;
+	pointer-events: none;
+}
+
+.section-vision .vision-content-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.section-vision .vision-content-column:first-child .vision-content-image img {
+	object-position: 50% 18%;
 }
 
 .section-vision .vision-content-column p {
@@ -1397,13 +1474,26 @@ h2 {
 		gap: 1.5rem;
 	}
 
+	.experience-grid {
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+	}
+
+	.experience-column h3 {
+		font-size: clamp(1.9rem, 9vw, 2.75rem);
+	}
+
+	.experience-column .button {
+		width: 100%;
+	}
+
 	.section-vision.section-sound > .section-content {
 		grid-template-columns: 1fr;
 	}
 
 	.release-feature .release-video-stage {
 		min-height: 0;
-		padding: 2.5rem 1rem;
+		padding: 1.25rem 1rem 2.5rem;
 	}
 
 	.release-feature .release-video-frame {
