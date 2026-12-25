@@ -708,6 +708,47 @@ h2 {
 	text-align: center;
 }
 
+.release-content .featured-release-frame {
+	width: 100%;
+	margin: 0;
+}
+
+.section-discography {
+	min-height: auto;
+}
+
+.discography-content {
+	justify-content: flex-start;
+	min-height: 0;
+}
+
+.discography-list {
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.discography-track {
+	margin: 0 0 1.25rem;
+}
+
+.discography-track:last-child {
+	margin-bottom: 0;
+}
+
+.discography-track h3 {
+	margin: 0 0 0.75rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.35rem, 2.5vw, 2rem);
+	letter-spacing: 0.04em;
+	text-align: left;
+}
+
+.discography-track .soundcloud-player {
+	margin: 0;
+}
+
 .release-content .release-actions .button-row {
 	justify-content: center;
 }
@@ -717,7 +758,7 @@ h2 {
 }
 
 .section-updates.section-title-layout .feature-grid {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	text-align: left;
 }
 
@@ -726,18 +767,21 @@ h2 {
 	padding-right: 1.5rem;
 }
 
-.section-updates.section-title-layout .feature-card:nth-child(odd) {
+.section-updates.section-title-layout .feature-card:nth-child(1) {
 	padding-left: 0;
 	border-left: 0;
 }
 
-.section-updates.section-title-layout .feature-card:nth-child(even) {
+.section-updates.section-title-layout .feature-card:nth-child(n + 2) {
 	padding-left: 1.5rem;
 	border-left: 1px solid rgba(200, 162, 101, 0.2);
 }
 
-.section-updates.section-title-layout .feature-card:nth-child(n + 3) {
-	border-top: 1px solid rgba(200, 162, 101, 0.2);
+.section-updates > .section-heading {
+	width: 100%;
+	max-width: none;
+	margin-inline: auto;
+	text-align: center;
 }
 
 .section-sound {
@@ -747,6 +791,23 @@ h2 {
 	align-items: end;
 	max-width: none;
 	background-color: #20231c;
+}
+
+#community.section-title-layout {
+	grid-template-columns: minmax(0, 1fr);
+	text-align: center;
+}
+
+#support.section-title-layout {
+	grid-template-columns: minmax(0, 1fr);
+	text-align: center;
+}
+
+#support.section-title-layout > .section-heading {
+	width: 100%;
+	max-width: none;
+	margin-inline: auto;
+	text-align: center;
 }
 
 .section-vision.section-sound {
@@ -854,8 +915,11 @@ h2 {
 }
 
 .section-updates > .section-heading {
-	max-width: 660px;
+	width: 100%;
+	max-width: none;
+	margin-inline: auto;
 	margin-bottom: 2.6rem;
+	text-align: center;
 }
 
 .section-updates > .section-heading > p:last-child {
@@ -875,8 +939,35 @@ h2 {
 }
 
 .section-featured-event > .section-heading {
-	max-width: 660px;
+	max-width: none;
 	margin-bottom: 1.5rem;
+}
+
+.section-featured-event.section-title-layout,
+.section-previous.section-title-layout,
+.section-booking-link.section-title-layout {
+	grid-template-columns: minmax(0, 1fr);
+	text-align: center;
+}
+
+.section-featured-event.section-title-layout > .section-heading,
+.section-previous.section-title-layout > .section-heading,
+.section-booking-link.section-title-layout > .section-heading {
+	width: 100%;
+	max-width: none;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.section-previous.section-title-layout > .section-heading > .lead,
+.section-booking-link.section-title-layout > .section-heading > .lead {
+	max-width: 732px;
+	margin-inline: auto;
+	color: var(--paper);
+}
+
+.section-booking-link.section-title-layout > .button {
+	justify-self: center;
 }
 
 .featured-event-image {
@@ -889,6 +980,32 @@ h2 {
 	background: var(--ink-soft);
 	color: var(--muted);
 	text-align: center;
+}
+
+.featured-event-image {
+	position: relative;
+	overflow: hidden;
+}
+
+.featured-event-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.featured-event-image figcaption {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 1.5rem;
+	background: rgba(15, 18, 14, 0.42);
+	color: var(--paper);
+	font-family: var(--font-display);
+	font-size: clamp(2.5rem, 7vw, 5.5rem);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1;
 }
 
 .section-upcoming {
@@ -1147,13 +1264,20 @@ h2 {
 
 .previous-event-image {
 	display: grid;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 4 / 5;
 	place-items: center;
+	overflow: hidden;
 	border: 1px solid var(--line);
 	background: var(--ink-soft);
 	color: var(--muted);
 	font-size: 0.9rem;
 	transition: border-color 160ms ease, color 160ms ease;
+}
+
+.previous-event-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
 }
 
 .previous-event-card:hover .previous-event-image {
